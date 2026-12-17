@@ -1,0 +1,6 @@
+{
+  "name": "Massage Morih",
+  "description": "Massage Morih — Sanctuaire de massage à Casablanca exclusivement réservé aux femmes. Soins relaxants, rituels marocains, 10 annonces bien-être et prise de rendez-vous directe sur WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
