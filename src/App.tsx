@@ -100,32 +100,46 @@ export default function App() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [heroImgError, setHeroImgError] = useState(false);
 
-  // Deep-link support for shared article links (#annonce-<slug>)
+  // Deep-link support for /annonce/<slug> and #annonce-<slug>
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash;
-      if (hash.startsWith('#annonce-')) {
-        const slug = hash.replace('#annonce-', '');
+    const syncFromUrl = () => {
+      const {pathname, hash} = window.location;
+      let slug = '';
+      if (pathname.startsWith('/annonce/')) {
+        slug = pathname.replace('/annonce/', '').replace(/\/$/, '');
+      } else if (hash.startsWith('#annonce-')) {
+        slug = hash.replace('#annonce-', '');
+      }
+
+      if (slug) {
         const found = MASSAGE_ARTICLES.find((a) => a.slug === slug);
         if (found) {
           setActiveArticle(found);
         }
+      } else {
+        setActiveArticle(null);
       }
     };
 
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
   }, []);
 
   const openArticle = (article: MassageArticle) => {
     setActiveArticle(article);
-    window.history.replaceState(null, '', `#annonce-${article.slug}`);
+    window.history.pushState(null, '', `/annonce/${article.slug}`);
   };
 
   const closeArticle = () => {
     setActiveArticle(null);
-    if (window.location.hash.startsWith('#annonce-')) {
+    if (window.location.pathname.startsWith('/annonce/')) {
+      window.history.pushState(null, '', '/');
+    } else if (window.location.hash.startsWith('#annonce-')) {
       window.history.replaceState(null, '', '#annonces');
     }
   };

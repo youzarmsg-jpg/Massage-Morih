@@ -13,7 +13,7 @@ export function SocialShareBar({article, compact = false}: SocialShareBarProps) 
 
   const getShareUrl = () => {
     if (typeof window === 'undefined') return '';
-    return `${window.location.origin}${window.location.pathname}#annonce-${article.slug}`;
+    return `${window.location.origin}/annonce/${article.slug}`;
   };
 
   const shareText = `${article.title} — Massage Morih (Casablanca, uniquement pour femmes)`;

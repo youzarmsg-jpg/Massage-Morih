@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://massage-morih-seven.vercel.app/sitemap.xml

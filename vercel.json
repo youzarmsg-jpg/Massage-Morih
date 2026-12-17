@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/annonce/:slug",
+      "destination": "/index.html"
+    }
+  ]
+}
